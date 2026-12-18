@@ -1,12 +1,24 @@
 from rest_framework import serializers
-from .models import Producto, Pedido
+from .models import Producto, ImagenProducto
+
+class ImagenProductoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ImagenProducto
+        fields = ["id", "color", "imagen_url", "orden"]
 
 class ProductoSerializer(serializers.ModelSerializer):
+    imagenes_extra = ImagenProductoSerializer(many=True, read_only=True)
+
     class Meta:
         model = Producto
-        fields = '__all__'
-
-class PedidoSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Pedido
-        fields = '__all__'
+        fields = [
+            "id",
+            "nombre",
+            "descripcion",
+            "precio",
+            "tallas",
+            "colores",
+            "imagen_url",
+            "imagenes_extra",
+            "activo",
+        ]
